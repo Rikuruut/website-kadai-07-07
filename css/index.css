@@ -51,21 +51,96 @@
     max-width: 900px;
     margin: 0 auto;
     padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 .guide {
-    text-align: center;
-    padding: 40px 20px;
-    margin-bottom: 30px;
-    background: #f7f7f7;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
     border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
-.guide h3 {
-    margin: 0 0 8px;
-    font-size: 24px;
+.guide:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+.guide:nth-child(1) {
+    background: linear-gradient(135deg, #f0f1fc, #e8eaf6);
+    border-color: #c5cae9;
+}
+.guide:nth-child(2) {
+    background: linear-gradient(135deg, #f0f7ff, #e3f2fd);
+    border-color: #bbdefb;
+}
+.guide:nth-child(3) {
+    background: linear-gradient(135deg, #f1f8f1, #e8f5e9);
+    border-color: #c8e6c9;
+}
+.guide:nth-child(1):hover {
+    background: linear-gradient(135deg, #e8eaf6, #c5cae9);
+}
+.guide:nth-child(2):hover {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+}
+.guide:nth-child(3):hover {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+.guide-icon-wrap {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.guide-icon-wrap .material-icons {
+    font-size: 28px;
+}
+.guide-icon-profile {
+    background: linear-gradient(145deg, #e8eaf6, #c5cae9);
+}
+.guide-icon-profile .material-icons {
+    color: #3949ab;
+}
+.guide-icon-works {
+    background: linear-gradient(145deg, #e3f2fd, #bbdefb);
+}
+.guide-icon-works .material-icons {
+    color: #1565c0;
+}
+.guide-icon-contact {
+    background: linear-gradient(145deg, #e8f5e9, #c8e6c9);
+}
+.guide-icon-contact .material-icons {
+    color: #2e7d32;
+}
+.guide-body {
+    flex: 1;
+}
+.guide-body h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    color: #333;
+}
+.guide-body p {
+    margin: 0;
+    font-size: 14px;
+    color: #707070;
+}
+.guide-link {
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
     color: #4a5fc1;
 }
-.guide p {
-    margin: 0 0 20px;
+.guide-link:hover {
+    opacity: 0.6;
 }
 
 @media screen and (max-width: 767px) {
@@ -88,6 +163,10 @@
         padding: 40px 16px;
     }
     .guide {
-        padding: 32px 16px;
+        flex-direction: column;
+        text-align: center;
+    }
+    .guide-link {
+        margin-top: 8px;
     }
 }
