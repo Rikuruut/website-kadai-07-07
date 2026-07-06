@@ -46,33 +46,54 @@
 .favorites {
     margin-bottom: 50px;
 }
-.favorite-list {
+.favorite-grid {
     list-style: none;
     padding-left: 0;
     margin: 0;
-}
-.favorite-card {
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
-    padding: 16px;
-    margin-bottom: 12px;
+}
+.favorite-tile {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 16px;
     background: #f7f7f7;
-    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
-.favorite-thumb {
-    flex-shrink: 0;
-    width: 80px;
-    height: 80px;
+.favorite-img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    border-radius: 8px;
+    display: block;
+    transition: transform 0.3s;
 }
-.favorite-body h4 {
+.favorite-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0) 100%);
+    color: #ffffff;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.favorite-tile:hover .favorite-img {
+    transform: scale(1.05);
+}
+.favorite-tile:hover .favorite-overlay {
+    opacity: 1;
+}
+.favorite-overlay h4 {
     margin: 0 0 4px;
 }
-.favorite-body p {
+.favorite-overlay p {
     margin: 0;
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 /* 好きなYouTuberランキング */
@@ -138,8 +159,12 @@
         gap: 20px;
         text-align: center;
     }
-    .favorite-body {
-        min-width: 0;
+    .favorite-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .favorite-overlay {
+        padding: 12px;
         overflow-wrap: anywhere;
     }
     .youtuber-body {
@@ -148,13 +173,6 @@
 }
 
 @media screen and (max-width: 420px) {
-    .favorite-card {
-        align-items: flex-start;
-    }
-    .favorite-thumb {
-        width: 64px;
-        height: 64px;
-    }
     .youtuber-card {
         flex-direction: column;
         text-align: center;
